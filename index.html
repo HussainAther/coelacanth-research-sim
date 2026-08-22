@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Coelacanth Hydrostatic Research Sandbox</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Latimeria chalumnae biomechanics</p>
+          <h1>Coelacanth Hydrostatic Research Sandbox</h1>
+        </div>
+        <div class="status">
+          <span id="modelState">Neutral drift</span>
+          <button type="button" id="resetButton" title="Reset simulation">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 5a7 7 0 1 1-6.32 4H3.5A9 9 0 1 0 12 3v2Zm-1-2-5 5 5 5V3Z"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <section class="workspace">
+        <aside class="controls" aria-label="Simulation controls">
+          <div class="control-group">
+            <h2>Hydrostatics</h2>
+            <label>
+              <span>Depth</span>
+              <input id="depth" type="range" min="0" max="700" step="5" value="260">
+              <strong id="depthValue">260 m</strong>
+            </label>
+            <label>
+              <span>Fatty organ tuning</span>
+              <input id="lipid" type="range" min="-1.5" max="1.5" step="0.05" value="0">
+              <strong id="lipidValue">0.00 per mille</strong>
+            </label>
+            <label>
+              <span>COB ahead of COM</span>
+              <input id="offsetX" type="range" min="-4" max="4" step="0.1" value="1.3">
+              <strong id="offsetXValue">1.3 per mille TL</strong>
+            </label>
+            <label>
+              <span>COB above COM</span>
+              <input id="offsetY" type="range" min="-3" max="3" step="0.1" value="0.3">
+              <strong id="offsetYValue">0.3 per mille height</strong>
+            </label>
+          </div>
+
+          <div class="control-group">
+            <h2>Movement</h2>
+            <label>
+              <span>Upwelling current</span>
+              <input id="current" type="range" min="-0.08" max="0.12" step="0.005" value="0.035">
+              <strong id="currentValue">0.035 m/s</strong>
+            </label>
+            <label>
+              <span>Paired-fin effort</span>
+              <input id="effort" type="range" min="0" max="1" step="0.01" value="0.28">
+              <strong id="effortValue">28%</strong>
+            </label>
+            <label>
+              <span>Diagonal phase</span>
+              <input id="phase" type="range" min="0" max="360" step="5" value="180">
+              <strong id="phaseValue">180 deg</strong>
+            </label>
+            <label>
+              <span>Caudal impulse</span>
+              <input id="tail" type="range" min="0" max="1" step="0.01" value="0">
+              <strong id="tailValue">0%</strong>
+            </label>
+          </div>
+
+          <div class="control-group compact">
+            <h2>Readout</h2>
+            <dl>
+              <div>
+                <dt>Relative buoyancy</dt>
+                <dd id="buoyancyReadout">0.00 per mille</dd>
+              </div>
+              <div>
+                <dt>Pitch torque</dt>
+                <dd id="torqueReadout">0.00 kN mm</dd>
+              </div>
+              <div>
+                <dt>Energy proxy</dt>
+                <dd id="energyReadout">0.00</dd>
+              </div>
+              <div>
+                <dt>Gait fidelity</dt>
+                <dd id="gaitReadout">100%</dd>
+              </div>
+            </dl>
+          </div>
+        </aside>
+
+        <section class="visual-panel" aria-label="Coelacanth simulation visualization">
+          <canvas id="simCanvas"></canvas>
+          <div class="legend" aria-label="Visualization legend">
+            <span><i class="com"></i> Center of mass</span>
+            <span><i class="cob"></i> Center of buoyancy</span>
+            <span><i class="torque"></i> Pitch torque</span>
+            <span><i class="current"></i> Current field</span>
+          </div>
+        </section>
+
+        <section class="analysis-panel">
+          <article>
+            <h2>Model Question</h2>
+            <p>
+              How little fin effort is needed for a neutrally buoyant coelacanth to redirect its pitch while passively
+              drifting through an upwelling current?
+            </p>
+          </article>
+
+          <article>
+            <h2>Reduced-Order Model</h2>
+            <p>
+              The body is treated as a rigid 1.5 m ellipsoid with near-neutral buoyancy. Depth changes alter relative
+              buoyancy, while the offset between center of mass and center of buoyancy creates pitch torque. Fin strokes
+              add small stabilizing torques; the caudal slider represents a brief fast-start impulse, not routine swimming.
+            </p>
+          </article>
+
+          <article>
+            <h2>Source Anchors</h2>
+            <ul>
+              <li>Fricke et al. observed slow drift-hunting in currents, no bottom walking, paired fins used for stabilization, and caudal-fin fast starts.</li>
+              <li>Huby et al. found stronger, more mobile pectoral fins than pelvic fins, supporting asymmetric control authority.</li>
+              <li>Lauridsen et al. modeled near-neutral buoyancy, a lipid-filled fatty organ, and pitch torque from close COM/COB alignment.</li>
+            </ul>
+          </article>
+
+          <article class="caution">
+            <h2>Caution</h2>
+            <p>
+              This is a transparent teaching/research sketch. It is not CFD, does not model fin-fluid vortices, and does
+              not claim to reproduce exact kinematic data from live animals.
+            </p>
+          </article>
+        </section>
+      </section>
+    </main>
+
+    <script src="./simulation.js"></script>
+  </body>
+</html>
